@@ -1,4 +1,6 @@
-GitHub Documentation
+
+TOTP Generator
+
 Project Overview
 
 This project provides a Python implementation of a Time-based One-Time Password (TOTP) generator, leveraging the pyotp library. The implementation includes the capability to generate and verify TOTPs using different HMAC algorithms (SHA1, SHA256, SHA512).
@@ -9,29 +11,30 @@ Generate TOTP based on a given key and timestamp
 Support for multiple HMAC algorithms
 Conversion of hex-encoded keys to base32 encoding
 Prerequisites
+
 Python 3.7 or higher
 pyotp library
 Installation
-Clone the repository:
 
+Clone the repository:
 sh
 Copy code
 git clone https://github.com/yourusername/totp-generator.git
 cd totp-generator
 Install the required Python packages:
-
 sh
 Copy code
 pip install pyotp
 Usage
+
 Run the script using:
 
 sh
 Copy code
 python totp_generator.py
 UML Diagrams
-Class Diagram
 
+Class Diagram
 plantuml
 Copy code
 @startuml
@@ -44,7 +47,6 @@ class TOTP {
 TOTP --> pyotp.TOTP
 @enduml
 Sequence Diagram
-
 plantuml
 Copy code
 @startuml
@@ -61,7 +63,6 @@ T <- P : otp
 User <- T : display TOTP
 @enduml
 Use Case Diagram
-
 plantuml
 Copy code
 @startuml
@@ -78,7 +79,6 @@ UC1 --> UC2
 UC1 --> UC3
 @enduml
 Deployment Diagram
-
 plantuml
 Copy code
 @startuml
@@ -98,16 +98,23 @@ node "GitHub Repository" {
 "Python Script" --> "Source Code"
 @enduml
 Code Documentation
-TOTP Class
 
-generate_totp(key: str, time: str, return_digits: str, crypto: str) -> str:
+TOTP Class
+generate_totp(key: str, time: str, return_digits: str, crypto: str) -> str
+
 Converts the provided hex key to base32, initializes a pyotp.TOTP object, and generates a TOTP for the specified time.
-main():
+
+main()
+
 Sets up different seed values and test times, and prints TOTP values using different HMAC algorithms.
-hex_to_base32(hex_key: str) -> str:
+
+hex_to_base32(hex_key: str) -> str
+
 Converts a hex-encoded key to a base32-encoded key.
+
 Example Output
-sql
+
+plaintext
 Copy code
 +---------------+-----------------------+------------------+--------+--------+
 |  Time(sec)    |   Time (UTC format)   | Value of T(Hex)  |  TOTP  | Mode   |
@@ -118,15 +125,18 @@ Copy code
 ...
 +---------------+-----------------------+------------------+--------+--------+
 Contributing
+
 Fork the repository
 Create a new branch (git checkout -b feature-branch)
 Commit your changes (git commit -am 'Add new feature')
 Push to the branch (git push origin feature-branch)
 Create a new Pull Request
 License
+
 This project is licensed under the MIT License.
 
 Diagrams Explanation
+
 Class Diagram: Illustrates the TOTP class and its relationship with pyotp.TOTP.
 Sequence Diagram: Shows the interaction between the user, TOTP class, and pyotp.TOTP class during TOTP generation.
 Use Case Diagram: Displays the primary use cases for the TOTP generator.
